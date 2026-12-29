@@ -24,11 +24,13 @@ export async function POST(req: NextRequest) {
 
   try {
     const wh = new Webhook(webhookSecret);
-    event = wh.verify(body, {
+    // Throws when the signature is wrong. Since svix 2 it no longer returns the event.
+    wh.verify(body, {
       "svix-id": svixId,
       "svix-timestamp": svixTimestamp,
       "svix-signature": svixSignature,
-    }) as typeof event;
+    });
+    event = JSON.parse(body) as typeof event;
   } catch (err) {
     console.error("[webhook] Verification failed:", err);
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
