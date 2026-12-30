@@ -35,7 +35,7 @@
     "eslint": "^10.13.0",
     "eslint-config-next": "^16.5.0",
     "postcss": "^8.5.34",
-    "prisma": "^7.10.1",
+    "prisma": "^8.0.1",
     "serwist": "^9.0.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^6.0.3"
